@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smooth Scroll Animation</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Tailwind and Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"DM Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            animation: {
+              "mesh-1": "mesh-1 20s infinite alternate ease-in-out",
+              "mesh-2": "mesh-2 25s infinite alternate ease-in-out",
+              "mesh-3": "mesh-3 30s infinite alternate ease-in-out",
+            },
+            keyframes: {
+              "mesh-1": {
+                "0%": { transform: "translate(0, 0) scale(1)" },
+                "100%": { transform: "translate(-10%, 15%) scale(1.1)" },
+              },
+              "mesh-2": {
+                "0%": { transform: "translate(0, 0) scale(1)" },
+                "100%": { transform: "translate(15%, -10%) scale(1.2)" },
+              },
+              "mesh-3": {
+                "0%": { transform: "translate(0, 0) scale(1)" },
+                "100%": { transform: "translate(-10%, -15%) scale(1.1)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div
+      class="animation-container"
+      id="container1"
+      style="display: grid; height: auto"
+    >
+      <div
+        class="sticky-canvas-wrapper"
+        style="
+          position: sticky;
+          top: 0;
+          width: 100vw;
+          height: 100vh;
+          z-index: 0;
+          grid-column: 1;
+          grid-row: 1;
+        "
+      >
+        <canvas id="canvas1"></canvas>
+      </div>
+
+      <!-- Overlay Layout -->
+      <div
+        class="text-white font-sans flex flex-col relative overflow-hidden pointer-events-none"
+        style="z-index: 10; grid-column: 1; grid-row: 1"
+      >
+        <!-- Allow clicking buttons by reenabling pointer events on the container -->
+        <div class="pointer-events-auto flex flex-col">
+          <!-- Background Mesh Elements -->
+          <div
+            class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-[#3b0764]/20 rounded-full blur-[120px] animate-mesh-1 mix-blend-screen pointer-events-none"
+          ></div>
+          <div
+            class="absolute top-[10%] right-[-10%] w-[40%] h-[40%] bg-[#0f172a]/30 rounded-full blur-[100px] animate-mesh-2 mix-blend-screen pointer-events-none"
+          ></div>
+          <div
+            class="absolute top-[40%] left-[20%] w-[50%] h-[40%] bg-[#172554]/20 rounded-full blur-[120px] animate-mesh-3 mix-blend-screen pointer-events-none"
+          ></div>
+
+          <!-- Header -->
+          <header class="flex items-center justify-between px-6 lg:px-12 py-6">
+            <div class="flex items-center gap-2">
+              <i data-lucide="box" class="w-7 h-7 fill-white text-white"></i>
+              <span class="text-2xl font-bold tracking-tight">Zenrixa</span>
+            </div>
+            <nav
+              class="hidden lg:flex items-center gap-10 text-sm font-light text-white"
+            >
+              <a href="#" class="relative"
+                >Home<span
+                  class="absolute left-1/2 -translate-x-1/2 -bottom-2 w-1 h-1 bg-white rounded-full"
+                ></span
+              ></a>
+              <a href="#" class="transition-opacity hover:opacity-80"
+                >Product</a
+              >
+              <a href="#" class="transition-opacity hover:opacity-80">About</a>
+              <a href="#" class="transition-opacity hover:opacity-80">Brands</a>
+              <a href="#" class="transition-opacity hover:opacity-80"
+                >Careers</a
+              >
+              <a href="#" class="transition-opacity hover:opacity-80"
+                >Partners</a
+              >
+            </nav>
+            <div class="flex items-center gap-8">
+              <button
+                class="flex items-center gap-2 bg-[#1a1a1a] hover:bg-[#2a2a2a] transition-colors rounded-full px-5 py-2.5 text-sm font-light border border-white/10"
+              >
+                <i data-lucide="menu" class="w-4 h-4"></i> MENU
+              </button>
+            </div>
+          </header>
+
+          <!-- Main Content Area -->
+          <main
+            class="w-full max-w-[1400px] mx-auto px-6 lg:px-12 pt-20 pb-12 flex flex-col lg:flex-row items-center justify-between z-10 relative"
+          >
+            <div class="max-w-2xl">
+              <div class="flex items-center gap-4 mb-8">
+                <div class="w-1 h-4 bg-white"></div>
+                <span class="text-sm tracking-wide font-light"
+                  >Creative Agency</span
+                >
+              </div>
+              <h1
+                class="text-6xl lg:text-8xl font-medium tracking-tight leading-[1.1] mb-12"
+              >
+                The Future Is<br />Closer Than<br />You Think
+              </h1>
+              <div class="flex items-center gap-8">
+                <button
+                  class="bg-white text-black px-8 py-3 rounded-full text-sm font-medium hover:bg-gray-100 transition-colors flex items-center gap-3"
+                >
+                  Chat With Us
+                  <div class="w-2 h-2 rounded-full bg-black"></div>
+                </button>
+                <button
+                  class="bg-[#1a1a1a] text-white px-8 py-3 rounded-full text-sm font-medium hover:bg-[#2a2a2a] transition-colors"
+                >
+                  Our Works
+                </button>
+                <span class="text-sm font-light text-gray-400 ml-4"
+                  >3000+ Customers</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="flex flex-col gap-12 mt-16 lg:mt-0 lg:ml-auto w-full lg:w-auto"
+            >
+              <!-- Top Right Card -->
+              <div
+                class="bg-[#1a1a1a]/80 backdrop-blur-md border border-white/10 rounded-[2rem] p-8 max-w-[340px] ml-auto lg:mt-0"
+              >
+                <h3 class="text-2xl font-light mb-4">Design to explore.</h3>
+                <p class="text-sm text-gray-400 font-light leading-relaxed">
+                  Discover new possibilities and push the boundaries of creative
+                  digital experiences with our forward-thinking approach.
+                </p>
+              </div>
+
+              <!-- Right Side Stats/Partners -->
+              <div class="ml-auto flex flex-col gap-8 w-full max-w-[340px]">
+                <div class="text-sm font-light text-right">Our Partners</div>
+                <div class="grid grid-cols-3 gap-6 text-sm">
+                  <div
+                    class="flex items-center gap-2 text-white cursor-pointer lg:justify-end"
+                  >
+                    <i data-lucide="triangle" class="w-5 h-5 shrink-0"></i
+                    ><span class="font-light">zantic</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-2 text-white cursor-pointer lg:justify-end"
+                  >
+                    <i data-lucide="hexagon" class="w-5 h-5 shrink-0"></i
+                    ><span class="font-light">BookStore</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-2 text-white cursor-pointer lg:justify-end"
+                  >
+                    <i data-lucide="diamond" class="w-5 h-5 shrink-0"></i
+                    ><span class="font-light">Wager</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-2 text-white cursor-pointer lg:justify-end"
+                  >
+                    <i data-lucide="circle" class="w-5 h-5 shrink-0"></i
+                    ><span class="font-light">Clone</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-2 text-white cursor-pointer lg:justify-end"
+                  >
+                    <i data-lucide="square" class="w-5 h-5 shrink-0"></i
+                    ><span class="font-light">Mercury</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-2 text-white cursor-pointer lg:justify-end"
+                  >
+                    <i data-lucide="hexagon" class="w-5 h-5 shrink-0"></i
+                    ><span class="font-light">Crona</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+
+          <!-- Chips Section -->
+          <section
+            class="w-full max-w-[1200px] mx-auto px-6 lg:px-12 py-12 flex flex-col items-center gap-6 z-10 relative mt-24"
+          >
+            <div class="flex flex-wrap justify-center gap-4 max-w-4xl">
+              <div
+                class="bg-[#141414]/80 border border-white/10 rounded-full px-6 py-2.5 flex items-center gap-3 hover:bg-[#1a1a1a] transition-colors cursor-default backdrop-blur-md"
+              >
+                <div class="w-2 h-2 bg-white rounded-full"></div>
+                <span class="font-light text-sm text-white"
+                  >Market research</span
+                >
+              </div>
+              <div
+                class="bg-[#141414]/80 border border-white/10 rounded-full px-6 py-2.5 flex items-center gap-3 hover:bg-[#1a1a1a] transition-colors cursor-default backdrop-blur-md"
+              >
+                <div class="w-2 h-2 bg-white rounded-full"></div>
+                <span class="font-light text-sm text-white"
+                  >Product design</span
+                >
+              </div>
+              <div
+                class="bg-[#141414]/80 border border-white/10 rounded-full px-6 py-2.5 flex items-center gap-3 hover:bg-[#1a1a1a] transition-colors cursor-default backdrop-blur-md"
+              >
+                <div class="w-2 h-2 bg-white rounded-full"></div>
+                <span class="font-light text-sm text-white">Beta launch</span>
+              </div>
+              <div
+                class="bg-[#141414]/80 border border-white/10 rounded-full px-6 py-2.5 flex items-center gap-3 hover:bg-[#1a1a1a] transition-colors cursor-default backdrop-blur-md"
+              >
+                <div class="w-2 h-2 bg-white rounded-full"></div>
+                <span class="font-light text-sm text-white"
+                  >User needs analysis</span
+                >
+              </div>
+              <div
+                class="bg-[#141414]/80 border border-white/10 rounded-full px-6 py-2.5 flex items-center gap-3 hover:bg-[#1a1a1a] transition-colors cursor-default backdrop-blur-md"
+              >
+                <div class="w-2 h-2 bg-white rounded-full"></div>
+                <span class="font-light text-sm text-white"
+                  >System development</span
+                >
+              </div>
+              <div
+                class="bg-[#141414]/80 border border-white/10 rounded-full px-6 py-2.5 flex items-center gap-3 hover:bg-[#1a1a1a] transition-colors cursor-default backdrop-blur-md"
+              >
+                <div class="w-2 h-2 bg-white rounded-full"></div>
+                <span class="font-light text-sm text-white">User feedback</span>
+              </div>
+              <div
+                class="bg-[#141414]/80 border border-white/10 rounded-full px-6 py-2.5 flex items-center gap-3 hover:bg-[#1a1a1a] transition-colors cursor-default backdrop-blur-md"
+              >
+                <div class="w-2 h-2 bg-white rounded-full"></div>
+                <span class="font-light text-sm text-white"
+                  >Performance optimization</span
+                >
+              </div>
+            </div>
+          </section>
+
+          <!-- Cards Section -->
+          <section
+            class="w-full px-6 lg:px-12 py-12 lg:py-20 flex flex-col gap-12 lg:gap-16 z-10 relative"
+          >
+            <!-- Cards -->
+            <div
+              class="bg-white/5 border border-white/10 rounded-[2rem] p-8 flex flex-col gap-6 w-full max-w-[340px] xl:max-w-[360px] backdrop-blur-xl shadow-2xl self-start hover:scale-105 transition-all duration-500 ease-out"
+            >
+              <div
+                class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5"
+              >
+                <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-light text-white mb-3">
+                  Advanced secure system
+                </h3>
+                <p
+                  class="text-gray-400 text-sm font-light leading-relaxed mt-2"
+                >
+                  Advanced protection to keep transactions safe and reliable.
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-white/5 border border-white/10 rounded-[2rem] p-8 flex flex-col gap-6 w-full max-w-[340px] xl:max-w-[360px] backdrop-blur-xl shadow-2xl self-end hover:scale-105 transition-all duration-500 ease-out"
+            >
+              <div
+                class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5"
+              >
+                <i data-lucide="user-check" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-light text-white mb-3">
+                  Seamless user access
+                </h3>
+                <p
+                  class="text-gray-400 text-sm font-light leading-relaxed mt-2"
+                >
+                  Seamless experience for managing finances anytime, anywhere.
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-white/5 border border-white/10 rounded-[2rem] p-8 flex flex-col gap-6 w-full max-w-[340px] xl:max-w-[360px] backdrop-blur-xl shadow-2xl self-start hover:scale-105 transition-all duration-500 ease-out"
+            >
+              <div
+                class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5"
+              >
+                <i data-lucide="activity" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-light text-white mb-3">
+                  Real-time monitoring
+                </h3>
+                <p
+                  class="text-gray-400 text-sm font-light leading-relaxed mt-2"
+                >
+                  Direct connection to system telemetry and continuous access
+                  metrics.
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-white/5 border border-white/10 rounded-[2rem] p-8 flex flex-col gap-6 w-full max-w-[340px] xl:max-w-[360px] backdrop-blur-xl shadow-2xl self-end hover:scale-105 transition-all duration-500 ease-out"
+            >
+              <div
+                class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5"
+              >
+                <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-light text-white mb-3">
+                  Ultra-rapid delivery
+                </h3>
+                <p
+                  class="text-gray-400 text-sm font-light leading-relaxed mt-2"
+                >
+                  Zero redundant libraries driving incredibly fast asset load
+                  speeds.
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-white/5 border border-white/10 rounded-[2rem] p-8 flex flex-col gap-6 w-full max-w-[340px] xl:max-w-[360px] backdrop-blur-xl shadow-2xl self-start hover:scale-105 transition-all duration-500 ease-out"
+            >
+              <div
+                class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5"
+              >
+                <i data-lucide="database" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-light text-white mb-3">
+                  Data integrity
+                </h3>
+                <p
+                  class="text-gray-400 text-sm font-light leading-relaxed mt-2"
+                >
+                  Ensure your data remains accurate and consistent across
+                  instances.
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-white/5 border border-white/10 rounded-[2rem] p-8 flex flex-col gap-6 w-full max-w-[340px] xl:max-w-[360px] backdrop-blur-xl shadow-2xl self-end hover:scale-105 transition-all duration-500 ease-out"
+            >
+              <div
+                class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5"
+              >
+                <i data-lucide="lock" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-light text-white mb-3">
+                  Privacy protection
+                </h3>
+                <p
+                  class="text-gray-400 text-sm font-light leading-relaxed mt-2"
+                >
+                  Robust safeguards to keep sensitive information strictly
+                  confidential.
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-white/5 border border-white/10 rounded-[2rem] p-8 flex flex-col gap-6 w-full max-w-[340px] xl:max-w-[360px] backdrop-blur-xl shadow-2xl self-start hover:scale-105 transition-all duration-500 ease-out"
+            >
+              <div
+                class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5"
+              >
+                <i data-lucide="globe" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-light text-white mb-3">
+                  Global accessibility
+                </h3>
+                <p
+                  class="text-gray-400 text-sm font-light leading-relaxed mt-2"
+                >
+                  Connect and operate across the globe with minimal friction.
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-white/5 border border-white/10 rounded-[2rem] p-8 flex flex-col gap-6 w-full max-w-[340px] xl:max-w-[360px] backdrop-blur-xl shadow-2xl self-end hover:scale-105 transition-all duration-500 ease-out"
+            >
+              <div
+                class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5"
+              >
+                <i data-lucide="settings" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-light text-white mb-3">
+                  Customizable settings
+                </h3>
+                <p
+                  class="text-gray-400 text-sm font-light leading-relaxed mt-2"
+                >
+                  Tailor the application experience to match your precise
+                  requirements.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bottom Footer Bar -->
+          <div
+            class="px-6 lg:px-12 pb-6 lg:pb-12 mt-auto z-10 w-full max-w-[1800px] mx-auto"
+          >
+            <div
+              class="bg-[#111]/80 backdrop-blur-md border border-white/10 rounded-full px-6 lg:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white font-light"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"
+                ></div>
+                <span>10+ Years Exp</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+                <span>Based in Warsaw</span>
+              </div>
+              <button
+                class="flex items-center gap-2 transition-opacity hover:opacity-80"
+              >
+                <span>Scroll Down</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-white"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="plain-section min-h-screen bg-black flex flex-col items-center justify-center p-6 md:p-12 font-sans relative"
+    >
+      <!-- Dark gradient mesh backgrounds to ensure color grading is exactly as it was -->
+      <div
+        class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-900/40 rounded-full blur-[120px] pointer-events-none"
+      ></div>
+      <div
+        class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-cyan-900/30 rounded-full blur-[120px] pointer-events-none"
+      ></div>
+
+      <!-- Header section -->
+      <div
+        class="text-center max-w-2xl mx-auto mb-16 relative z-10 mt-10 md:mt-0 transition-all duration-700 ease-out"
+      >
+        <h1
+          class="text-white text-[40px] md:text-[52px] leading-tight font-medium tracking-tight mb-5"
+        >
+          Sleek design, built for scales
+        </h1>
+        <p class="text-[#999999] text-[16px] md:text-[18px] leading-relaxed">
+          Explore our modular subscriptions. Choose standard or premium<br
+            class="hidden md:block"
+          />
+          tiers, and leverage real-time render tools.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl w-full z-10">
+        <!-- Free Card -->
+        <div
+          class="bg-white/[0.03] border border-white/10 rounded-[32px] p-6 lg:p-8 flex flex-col backdrop-blur-2xl hover:bg-white/[0.05] hover:border-white/20 transition-all duration-300 group hover:-translate-y-2"
+        >
+          <!-- Card Image Header -->
+          <div
+            class="w-full h-44 mb-8 rounded-2xl overflow-hidden relative bg-black/40 flex items-center justify-center p-4"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?q=80&w=2070&auto=format&fit=crop"
+              alt="VR Headset"
+              class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+          </div>
+
+          <div class="mb-4">
+            <h3
+              class="text-white/90 text-[22px] tracking-tight mb-2 font-medium"
+            >
+              Free
+            </h3>
+            <h2
+              class="text-white text-[44px] leading-none tracking-tight font-semibold"
+            >
+              Free
+            </h2>
+          </div>
+          <p
+            class="text-white/60 text-[14px] leading-relaxed mb-8 min-h-[42px]"
+          >
+            For creators taking their first steps with Forma.
+          </p>
+          <ul class="flex flex-col gap-5 flex-grow">
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Up to 3 projects in the cloud</span
+              >
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Image export up to 1080p</span
+              >
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Basic editing tools</span
+              >
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Free templates and icons</span
+              >
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Access via web and mobile app</span
+              >
+            </li>
+          </ul>
+          <div class="mt-10 flex justify-center">
+            <button
+              class="bg-white text-black font-semibold py-3.5 px-8 rounded-full text-[15px] hover:bg-gray-200 transition-colors w-[200px]"
+            >
+              Choose Plan
+            </button>
+          </div>
+        </div>
+
+        <!-- Standard Card -->
+        <div
+          class="bg-white/[0.03] border border-white/10 rounded-[32px] p-6 lg:p-8 flex flex-col backdrop-blur-2xl hover:bg-white/[0.05] hover:border-white/20 transition-all duration-300 group hover:-translate-y-2"
+        >
+          <!-- Card Image Header -->
+          <div
+            class="w-full h-44 mb-8 rounded-2xl overflow-hidden relative bg-black/40 flex items-center justify-center p-4"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?q=80&w=2070&auto=format&fit=crop"
+              alt="VR Headset"
+              class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+          </div>
+
+          <div class="mb-4">
+            <h3
+              class="text-white/90 text-[22px] tracking-tight mb-2 font-medium"
+            >
+              Standard
+            </h3>
+            <h2
+              class="text-white text-[44px] leading-none tracking-tight font-semibold"
+            >
+              $9,99/m
+            </h2>
+          </div>
+          <p
+            class="text-white/60 text-[14px] leading-relaxed mb-8 min-h-[42px]"
+          >
+            For freelancers and small teams who need more freedom and
+            flexibility.
+          </p>
+          <ul class="flex flex-col gap-5 flex-grow">
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Up to 50 projects in the cloud</span
+              >
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Export up to 4K</span
+              >
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Advanced editing toolkit</span
+              >
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Team collaboration (up to 5 members)</span
+              >
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Access to premium template library</span
+              >
+            </li>
+          </ul>
+          <div class="mt-10 flex justify-center">
+            <button
+              class="bg-white text-black font-semibold py-3.5 px-8 rounded-full text-[15px] hover:bg-gray-200 transition-colors w-[200px]"
+            >
+              Choose Plan
+            </button>
+          </div>
+        </div>
+
+        <!-- Pro Card -->
+        <div
+          class="bg-white/[0.03] border border-white/10 rounded-[32px] p-6 lg:p-8 flex flex-col backdrop-blur-2xl relative overflow-hidden group hover:bg-white/[0.05] hover:border-cyan-400/40 transition-all duration-300 hover:-translate-y-2"
+        >
+          <!-- Subtle top-right glow mimicking the original highlight focus on Pro plan -->
+          <div
+            class="absolute top-0 right-0 w-[300px] h-[300px] bg-cyan-400/10 rounded-full blur-[80px] pointer-events-none -translate-y-1/2 translate-x-1/2 group-hover:bg-cyan-400/20 transition-colors duration-500"
+          ></div>
+
+          <!-- Card Image Header -->
+          <div
+            class="w-full h-44 mb-8 rounded-2xl overflow-hidden relative bg-black/40 flex items-center justify-center p-4 z-10"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?q=80&w=2070&auto=format&fit=crop"
+              alt="VR Headset"
+              class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+          </div>
+
+          <div class="relative z-10 mb-4">
+            <h3
+              class="text-white/90 text-[22px] tracking-tight mb-2 font-medium"
+            >
+              Pro
+            </h3>
+            <h2
+              class="text-white text-[44px] leading-none tracking-tight font-semibold"
+            >
+              $19,99/m
+            </h2>
+          </div>
+          <p
+            class="text-white/60 text-[14px] leading-relaxed mb-8 min-h-[42px] relative z-10"
+          >
+            For studios, agencies, and professional creators working with
+            brands.
+          </p>
+          <ul class="flex flex-col gap-5 flex-grow relative z-10">
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Unlimited projects</span
+              >
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Export up to 8K + animations</span
+              >
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >AI-powered content generation tools</span
+              >
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Unlimited team members</span
+              >
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-[24px] h-[24px] rounded-full bg-white/[0.15] flex items-center justify-center mt-0.5"
+              >
+                <i
+                  data-lucide="check"
+                  class="w-[14px] h-[14px] text-white"
+                  stroke-width="3"
+                ></i>
+              </div>
+              <span class="text-[#f5f5f7] text-[14px] font-normal leading-snug"
+                >Brand customization (logos, fonts, color palettes)</span
+              >
+            </li>
+          </ul>
+          <div class="mt-10 flex justify-center relative z-10">
+            <button
+              class="bg-white text-black font-semibold py-3.5 px-8 rounded-full text-[15px] hover:bg-gray-200 transition-colors w-[200px]"
+            >
+              Choose Plan
+            </button>
+          </div>
+          <!-- Edge glow to define the pro card over dark space -->
+          <div
+            class="absolute inset-0 rounded-[32px] border border-cyan-400/0 group-hover:border-cyan-400/20 pointer-events-none transition-colors duration-500"
+          ></div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="animation-container"
+      id="container2"
+      style="display: grid; height: auto"
+    >
+      <div
+        class="sticky-canvas-wrapper"
+        style="
+          position: sticky;
+          top: 0;
+          width: 100vw;
+          height: 100vh;
+          z-index: 0;
+          grid-column: 1;
+          grid-row: 1;
+        "
+      >
+        <canvas id="canvas2"></canvas>
+      </div>
+
+      <!-- Overlay Layout -->
+      <div
+        class="text-white font-sans flex flex-col relative overflow-hidden pointer-events-none"
+        style="z-index: 10; grid-column: 1; grid-row: 1"
+      >
+        <div
+          class="pointer-events-auto flex flex-col w-full max-w-[1400px] mx-auto px-6 lg:px-12"
+        >
+          <!-- Top Section -->
+          <div
+            class="flex flex-col lg:flex-row justify-between items-center gap-12 lg:gap-24 min-h-[100vh] transition-all duration-700 ease-out"
+          >
+            <h1 class="text-[50px] md:text-[70px] leading-[1.1] tracking-tight">
+              We offer next level<br />
+              <span
+                class="italic underline decoration-1 underline-offset-[12px]"
+                >solutions</span
+              >
+            </h1>
+
+            <div
+              class="lg:w-[450px] text-sm sm:text-base leading-relaxed text-left"
+            >
+              After working with us, your business will
+              <span class="font-bold tracking-wide"
+                >achieve the new heights. We will return</span
+              >
+              to you with in-depth analysis, tailored strategies and business
+              problems solved. We transform your problems. After working with
+              us, your business will achieve the new heights.
+            </div>
+          </div>
+
+          <!-- Stats Section -->
+          <div
+            class="grid grid-cols-1 sm:grid-cols-3 gap-12 min-h-[100vh] content-center relative transition-all duration-700 ease-out"
+          >
+            <div class="absolute top-1/4 left-0 w-full flex">
+              <div class="h-px bg-white/30 w-full mr-12 hidden sm:block"></div>
+              <div class="h-px bg-white/30 w-full mr-12 hidden sm:block"></div>
+              <div class="h-px bg-white/30 w-full hidden sm:block"></div>
+            </div>
+            <div
+              class="absolute top-1/4 left-0 w-full h-px bg-white/30 sm:hidden"
+            ></div>
+
+            <div class="mt-8 sm:mt-0">
+              <div
+                class="text-[4rem] sm:text-[5rem] lg:text-[6.5rem] italic font-medium leading-none mb-4 -ml-2 tracking-tighter"
+              >
+                43k<sup
+                  class="text-[2rem] sm:text-[3rem] not-italic align-super -ml-1"
+                  >$</sup
+                >
+              </div>
+              <h3
+                class="text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-4"
+              >
+                Average Revenue
+              </h3>
+              <p
+                class="text-[10px] sm:text-[11px] leading-relaxed max-w-[200px]"
+              >
+                we insight most our clients monthly by providing marketing
+                services
+              </p>
+            </div>
+            <div class="mt-8 sm:mt-0">
+              <div
+                class="text-[4rem] sm:text-[5rem] lg:text-[6.5rem] italic font-medium leading-none mb-4 -ml-2 tracking-tighter"
+              >
+                200<sup
+                  class="text-[2rem] sm:text-[3rem] not-italic align-super -ml-1"
+                  >+</sup
+                >
+              </div>
+              <h3
+                class="text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-4"
+              >
+                Campaigns
+              </h3>
+              <p
+                class="text-[10px] sm:text-[11px] leading-relaxed max-w-[200px]"
+              >
+                were successfully launched within 5 years on the market
+              </p>
+            </div>
+            <div class="mt-8 sm:mt-0">
+              <div
+                class="text-[4rem] sm:text-[5rem] lg:text-[6.5rem] italic font-medium leading-none mb-4 -ml-2 tracking-tighter"
+              >
+                380<sup
+                  class="text-[2rem] sm:text-[3rem] not-italic align-super -ml-1"
+                  >+</sup
+                >
+              </div>
+              <h3
+                class="text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-4"
+              >
+                Successful Projects
+              </h3>
+              <p
+                class="text-[10px] sm:text-[11px] leading-relaxed max-w-[200px]"
+              >
+                were completed within 5 years on the market
+              </p>
+            </div>
+          </div>
+
+          <!-- Cards Section -->
+          <div
+            class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 z-20 min-h-[100vh] content-center transition-all duration-700 ease-out"
+          >
+            <div
+              class="w-full aspect-square max-h-[300px] p-6 border border-white bg-[#111]/40 backdrop-blur-md flex flex-col justify-between lg:-translate-y-8 transition-transform duration-700 hover:scale-105 pointer-events-auto"
+            >
+              <div class="flex justify-between items-start">
+                <div
+                  class="w-10 h-10 border border-white flex items-center justify-center rounded"
+                >
+                  <i
+                    data-lucide="arrow-up-right"
+                    class="w-[18px] h-[18px]"
+                    stroke-width="1.5"
+                  ></i>
+                </div>
+                <div
+                  class="w-6 h-6 bg-white text-black flex items-center justify-center rounded-sm"
+                >
+                  <i
+                    data-lucide="move-up-right"
+                    class="w-[14px] h-[14px]"
+                    stroke-width="2"
+                  ></i>
+                </div>
+              </div>
+              <div class="mt-4 flex-1">
+                <div class="text-4xl mb-2 font-medium leading-none">“</div>
+                <p class="text-xs sm:text-sm leading-relaxed">
+                  We are effective in attracting and converting potential
+                  customers.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="w-full aspect-square max-h-[300px] p-6 border border-white bg-[#111]/40 backdrop-blur-md flex flex-col justify-between lg:translate-y-8 transition-transform duration-700 hover:scale-105 pointer-events-auto"
+            >
+              <div class="flex justify-between items-start">
+                <div
+                  class="w-10 h-10 border border-white flex items-center justify-center rounded"
+                >
+                  <i
+                    data-lucide="bar-chart-3"
+                    class="w-[18px] h-[18px]"
+                    stroke-width="1.5"
+                  ></i>
+                </div>
+                <div
+                  class="w-6 h-6 bg-white text-black flex items-center justify-center rounded-sm"
+                >
+                  <i
+                    data-lucide="move-up-right"
+                    class="w-[14px] h-[14px]"
+                    stroke-width="2"
+                  ></i>
+                </div>
+              </div>
+              <div class="mt-4 flex-1">
+                <div class="text-4xl mb-2 font-medium leading-none">“</div>
+                <p class="text-xs sm:text-sm leading-relaxed">
+                  Our sales and ROI model use clear business, and brand
+                  strategies that actually deliver results.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="w-full aspect-square max-h-[300px] p-6 border border-white bg-[#111]/40 backdrop-blur-md flex flex-col justify-between lg:-translate-y-8 transition-transform duration-700 hover:scale-105 pointer-events-auto"
+            >
+              <div class="flex justify-between items-start">
+                <div
+                  class="w-10 h-10 border border-white flex items-center justify-center rounded"
+                >
+                  <i
+                    data-lucide="grip"
+                    class="w-[18px] h-[18px]"
+                    stroke-width="1.5"
+                  ></i>
+                </div>
+                <div
+                  class="w-6 h-6 bg-white text-black flex items-center justify-center rounded-sm"
+                >
+                  <i
+                    data-lucide="move-up-right"
+                    class="w-[14px] h-[14px]"
+                    stroke-width="2"
+                  ></i>
+                </div>
+              </div>
+              <div class="mt-4 flex-1">
+                <div class="text-4xl mb-2 font-medium leading-none">“</div>
+                <p class="text-xs sm:text-sm leading-relaxed">
+                  Our goal is to stand out among others - we need to regain
+                  influence on the market.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="w-full aspect-square max-h-[300px] p-6 border border-white bg-[#111]/40 backdrop-blur-md flex flex-col lg:translate-y-8 transition-transform duration-700 hover:scale-105 pointer-events-auto"
+            >
+              <div class="flex justify-end items-start mb-6">
+                <div
+                  class="w-6 h-6 bg-white text-black flex items-center justify-center rounded-sm"
+                >
+                  <i
+                    data-lucide="move-up-right"
+                    class="w-[14px] h-[14px]"
+                    stroke-width="2"
+                  ></i>
+                </div>
+              </div>
+              <div class="flex-1 mt-6">
+                <p class="text-xs sm:text-sm leading-relaxed mb-4 font-bold">
+                  We use the best SEO practices to get results.
+                </p>
+                <p class="text-xs sm:text-sm leading-relaxed text-white/90">
+                  We provide full SEO strategies including keyword research,
+                  local SEO and ongoing analytics, ensuring long term visibility
+                  and business growth.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4 -->
+    <div
+      class="h-screen bg-black w-full relative overflow-hidden text-white font-sans"
+      id="section4"
+    >
+      <video
+        src="https://res.cloudinary.com/dacopparj/video/upload/q_auto/f_auto/v1781971559/Man_wearing_VR_visor_202606202204_rzu1kh.mp4"
+        autoplay
+        loop
+        muted
+        playsinline
+        class="absolute inset-0 w-full h-full object-cover z-0"
+      ></video>
+
+      <!-- Overlay Layout from Coinflect Banner -->
+      <div
+        class="absolute inset-0 z-10 flex flex-col items-center justify-center px-4 pointer-events-none"
+      >
+        <!-- Main Text & Center Gap -->
+        <div class="w-full flex flex-row items-center justify-center">
+          <div class="flex-1 flex justify-end pr-4 sm:pr-8">
+            <h1
+              class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight whitespace-nowrap drop-shadow-lg"
+            >
+              Out of time
+            </h1>
+          </div>
+
+          <!-- Center gap for the visual -->
+          <div
+            class="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex-shrink-0 relative rounded-full overflow-hidden"
+          ></div>
+
+          <div class="flex-1 flex justify-start pl-4 sm:pl-8">
+            <h1
+              class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight whitespace-nowrap drop-shadow-lg"
+            >
+              and space
+            </h1>
+          </div>
+        </div>
+
+        <!-- Bottom text -->
+        <div
+          class="absolute bottom-12 text-center text-sm md:text-base text-gray-300 max-w-sm mx-auto leading-tight drop-shadow-md pointer-events-auto"
+        >
+          <p>
+            Coinflect has migrated to<br />
+            wrapped Coinflect. Read more<br />
+            in our new article
+          </p>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

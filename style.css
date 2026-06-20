@@ -1,0 +1,29 @@
+body,
+html {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+}
+
+.animation-container {
+  height: 500vh; /* Adjust for scroll length */
+}
+
+.sticky-canvas-wrapper {
+  position: sticky;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.plain-section {
+  min-height: 100vh;
+  height: auto;
+  background-color: #000;
+}
